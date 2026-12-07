@@ -1,12 +1,12 @@
 /* Shared browser API; admin token stays in sessionStorage. */
 const VV=(()=>{
  const c=window.VV_CONFIG||{}, url=(c.url||'').replace(/\/$/,'');
- const configured=/^https:\/\/[a-z0-9.-]+$/.test(url)&&!!c.key&&!c.key.startsWith('sb_secret_');
+ const configured=/^https:\/\/[a-z0-9.-]+$/.test(url)&&typeof c.key==='string'&&c.key.startsWith('sb_publishable_');
  let token='';try{token=sessionStorage.getItem('vv-admin-token')||''}catch{}
  async function req(path,method='GET',body,auth=false){
   if(!configured)throw Error('Supabase är inte konfigurerat.');
   const headers={apikey:c.key,'Content-Type':'application/json'};
-  if(auth&&token)headers.Authorization='Bearer '+token;else if(c.key.startsWith('eyJ'))headers.Authorization='Bearer '+c.key;
+  if(auth&&token)headers.Authorization='Bearer '+token;
   if(method==='PATCH'||method==='DELETE')headers.Prefer='return=representation';
   const r=await fetch(url+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body)});
   const t=await r.text();let data;try{data=JSON.parse(t)}catch{data=t}
