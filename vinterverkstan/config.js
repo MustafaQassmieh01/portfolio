@@ -1,2 +1,2 @@
-// Public project URL and publishable key only. Never put a secret/service_role key here.
-window.VV_CONFIG={url:"",key:""};
+// Public browser key only; database permissions enforced by RLS.
+window.VV_CONFIG={url:"https://lnjevzkubyyrmqsxpblw.supabase.co",key:"sb_publishable_ibLqsK2iRWcWKxRURdeFiw_bmds_nef"};
