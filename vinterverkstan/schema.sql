@@ -43,6 +43,7 @@ create function public.vv_submit(p_customer text,p_contact text,p_note text,p_li
 declare v public.vv_variants%rowtype; item jsonb; q int; tally int:=0; mins int:=0; n int:=0; missing boolean:=false; canonical jsonb:='[]'::jsonb; oid uuid; admin_ok boolean;
 begin
  select exists(select 1 from public.vv_admins where uid=auth.uid()) into admin_ok;
+ if not admin_ok and (now() at time zone 'Europe/Stockholm')::date > date '2026-12-16' then raise exception 'Beställningstiden har gått ut'; end if;
  if not admin_ok and not (select accepting from public.vv_settings where id=1) then raise exception 'Beställningar är pausade'; end if;
  if p_customer is null or p_contact is null or char_length(trim(p_customer)) not between 1 and 100 or char_length(trim(p_contact)) not between 1 and 180 or char_length(coalesce(p_note,''))>1000 then raise exception 'Ogiltiga kontaktuppgifter'; end if;
  if p_lines is null or jsonb_typeof(p_lines)<>'array' then raise exception 'Ogiltig lista'; end if;
